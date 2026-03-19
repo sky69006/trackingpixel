@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Top-level app menu (standalone in app switcher) -->
+    <menuitem
+        id="mail_tracking_pixel_menu_root"
+        name="Mail Tracking"
+        web_icon="mail_tracking_pixel,static/description/icon.png"
+        sequence="90"
+    />
+
+    <!-- Tracked Emails sub-menu -->
+    <menuitem
+        id="mail_tracking_pixel_menu_tracking"
+        name="Tracked Emails"
+        parent="mail_tracking_pixel_menu_root"
+        action="mail_tracking_pixel_action"
+        sequence="10"
+    />
+
+    <!-- Tracking Events sub-menu -->
+    <menuitem
+        id="mail_tracking_pixel_menu_events"
+        name="Tracking Events"
+        parent="mail_tracking_pixel_menu_root"
+        action="mail_tracking_event_action"
+        sequence="20"
+    />
+
+    <!-- Configuration sub-menu -->
+    <menuitem
+        id="mail_tracking_pixel_menu_config"
+        name="Configuration"
+        parent="mail_tracking_pixel_menu_root"
+        sequence="90"
+    />
+
+    <menuitem
+        id="mail_tracking_pixel_menu_settings"
+        name="Settings"
+        parent="mail_tracking_pixel_menu_config"
+        action="base_setup.action_general_configuration"
+        sequence="10"
+    />
+
+</odoo>

@@ -1,0 +1,47 @@
+/* Mail Tracking Pixel - Chatter Status Badges */
+
+.o_tracking_status_container {
+    flex-wrap: wrap;
+}
+
+.o_tracking_status_container .badge {
+    font-size: 0.75em;
+    font-weight: 500;
+    cursor: default;
+}
+
+/* Opened - Green */
+.o_tracking_status_opened {
+    background-color: #28a745 !important;
+    color: #fff !important;
+}
+
+/* Delivered - Blue */
+.o_tracking_status_delivered {
+    background-color: #17a2b8 !important;
+    color: #fff !important;
+}
+
+/* Sent - Gray */
+.o_tracking_status_sent {
+    background-color: #6c757d !important;
+    color: #fff !important;
+}
+
+/* Error - Red */
+.o_tracking_status_error {
+    background-color: #dc3545 !important;
+    color: #fff !important;
+}
+
+/* Bounced - Orange */
+.o_tracking_status_bounced {
+    background-color: #fd7e14 !important;
+    color: #fff !important;
+}
+
+/* Unknown - Light gray */
+.o_tracking_status_unknown {
+    background-color: #adb5bd !important;
+    color: #fff !important;
+}

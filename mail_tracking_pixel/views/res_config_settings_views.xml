@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mail.tracking.pixel</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Mail Tracking" string="Mail Tracking" data-key="mail_tracking_pixel">
+                    <block title="Email Tracking Configuration">
+                        <setting id="mail_tracking_enabled_setting" string="Enable Mail Tracking" help="Automatically embed a tracking pixel in outgoing emails to monitor delivery and open status.">
+                            <field name="mail_tracking_enabled"/>
+                        </setting>
+                        <setting id="mail_tracking_notify_setting" string="Open Notifications" help="Receive a real-time notification when a recipient opens your email.">
+                            <field name="mail_tracking_notify_open"/>
+                        </setting>
+                        <setting id="mail_tracking_base_url_setting" string="Tracking Base URL" help="Custom base URL for tracking pixel images. Leave empty to use the system default (web.base.url).">
+                            <field name="mail_tracking_base_url" placeholder="https://your-domain.com"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

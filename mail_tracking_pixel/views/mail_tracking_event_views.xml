@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="mail_tracking_event_view_tree" model="ir.ui.view">
+        <field name="name">mail.tracking.event.tree</field>
+        <field name="model">mail.tracking.event</field>
+        <field name="arch" type="xml">
+            <list string="Tracking Events" create="false" edit="false">
+                <field name="timestamp"/>
+                <field name="event_type" widget="badge" decoration-danger="event_type in ('error', 'rejected', 'bounced')" decoration-success="event_type == 'opened'" decoration-info="event_type == 'delivered'" decoration-warning="event_type == 'sent'"/>
+                <field name="tracking_id"/>
+                <field name="subject"/>
+                <field name="recipient"/>
+                <field name="ip_address"/>
+                <field name="user_agent" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="mail_tracking_event_view_form" model="ir.ui.view">
+        <field name="name">mail.tracking.event.form</field>
+        <field name="model">mail.tracking.event</field>
+        <field name="arch" type="xml">
+            <form string="Tracking Event" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group string="Event Details">
+                            <field name="event_type"/>
+                            <field name="timestamp"/>
+                            <field name="tracking_id"/>
+                        </group>
+                        <group string="Client Information">
+                            <field name="ip_address"/>
+                            <field name="user_agent"/>
+                        </group>
+                    </group>
+                    <group string="Metadata" invisible="not metadata">
+                        <field name="metadata" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="mail_tracking_event_view_search" model="ir.ui.view">
+        <field name="name">mail.tracking.event.search</field>
+        <field name="model">mail.tracking.event</field>
+        <field name="arch" type="xml">
+            <search string="Search Tracking Events">
+                <field name="tracking_id"/>
+                <field name="recipient"/>
+                <field name="subject"/>
+                <separator/>
+                <filter string="Sent" name="filter_sent" domain="[('event_type', '=', 'sent')]"/>
+                <filter string="Delivered" name="filter_delivered" domain="[('event_type', '=', 'delivered')]"/>
+                <filter string="Opened" name="filter_opened" domain="[('event_type', '=', 'opened')]"/>
+                <filter string="Errors" name="filter_error" domain="[('event_type', 'in', ('error', 'rejected', 'bounced'))]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Event Type" name="group_type" context="{'group_by': 'event_type'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'timestamp:day'}"/>
+                    <filter string="Tracking Record" name="group_tracking" context="{'group_by': 'tracking_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="mail_tracking_event_action" model="ir.actions.act_window">
+        <field name="name">Tracking Events</field>
+        <field name="res_model">mail.tracking.event</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="mail_tracking_event_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No tracking events yet
+            </p>
+            <p>
+                Events are recorded automatically when emails are sent, delivered, or opened.
+            </p>
+        </field>
+    </record>
+
+</odoo>

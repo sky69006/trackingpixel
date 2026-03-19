@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_tracking_enabled_param" model="ir.config_parameter">
+        <field name="key">mail_tracking_pixel.tracking_enabled</field>
+        <field name="value">True</field>
+    </record>
+
+    <record id="mail_tracking_notify_param" model="ir.config_parameter">
+        <field name="key">mail_tracking_pixel.notify_open</field>
+        <field name="value">True</field>
+    </record>
+
+</odoo>

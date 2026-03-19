@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mail_tracking_pixel_user,mail.tracking.pixel.user,model_mail_tracking_pixel,group_mail_tracking_user,1,0,0,0
+access_mail_tracking_pixel_manager,mail.tracking.pixel.manager,model_mail_tracking_pixel,group_mail_tracking_manager,1,1,1,1
+access_mail_tracking_event_user,mail.tracking.event.user,model_mail_tracking_event,group_mail_tracking_user,1,0,0,0
+access_mail_tracking_event_manager,mail.tracking.event.manager,model_mail_tracking_event,group_mail_tracking_manager,1,1,1,1

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="module_category_mail_tracking" model="ir.module.category">
+        <field name="name">Mail Tracking</field>
+        <field name="description">Category for mail tracking access groups.</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="group_mail_tracking_user" model="res.groups">
+        <field name="name">Mail Tracking User</field>
+        <field name="category_id" ref="module_category_mail_tracking"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Can view mail tracking records and events.</field>
+    </record>
+
+    <record id="group_mail_tracking_manager" model="res.groups">
+        <field name="name">Mail Tracking Manager</field>
+        <field name="category_id" ref="module_category_mail_tracking"/>
+        <field name="implied_ids" eval="[(4, ref('mail_tracking_pixel.group_mail_tracking_user'))]"/>
+        <field name="comment">Full access to mail tracking records, events, and settings.</field>
+    </record>
+
+    <!-- Record rules: users can only see their own tracking records -->
+    <record id="mail_tracking_pixel_rule_user" model="ir.rule">
+        <field name="name">Mail Tracking Pixel: Own Records</field>
+        <field name="model_id" ref="model_mail_tracking_pixel"/>
+        <field name="groups" eval="[(4, ref('group_mail_tracking_user'))]"/>
+        <field name="domain_force">[('author_id', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Managers can see all records -->
+    <record id="mail_tracking_pixel_rule_manager" model="ir.rule">
+        <field name="name">Mail Tracking Pixel: All Records</field>
+        <field name="model_id" ref="model_mail_tracking_pixel"/>
+        <field name="groups" eval="[(4, ref('group_mail_tracking_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="mail_tracking_event_rule_user" model="ir.rule">
+        <field name="name">Mail Tracking Event: Own Records</field>
+        <field name="model_id" ref="model_mail_tracking_event"/>
+        <field name="groups" eval="[(4, ref('group_mail_tracking_user'))]"/>
+        <field name="domain_force">[('tracking_id.author_id', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="mail_tracking_event_rule_manager" model="ir.rule">
+        <field name="name">Mail Tracking Event: All Records</field>
+        <field name="model_id" ref="model_mail_tracking_event"/>
+        <field name="groups" eval="[(4, ref('group_mail_tracking_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+</odoo>

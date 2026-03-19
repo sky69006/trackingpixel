@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="mail_tracking_pixel_view_tree" model="ir.ui.view">
+        <field name="name">mail.tracking.pixel.tree</field>
+        <field name="model">mail.tracking.pixel</field>
+        <field name="arch" type="xml">
+            <list string="Tracked Emails" decoration-danger="state in ('error', 'rejected', 'bounced')" decoration-success="state == 'opened'" decoration-info="state == 'delivered'" decoration-muted="state == 'sent'">
+                <field name="subject"/>
+                <field name="sender"/>
+                <field name="recipient"/>
+                <field name="state" widget="badge" decoration-danger="state in ('error', 'rejected', 'bounced')" decoration-success="state == 'opened'" decoration-info="state == 'delivered'" decoration-warning="state == 'sent'"/>
+                <field name="sent_datetime"/>
+                <field name="open_datetime"/>
+                <field name="open_count"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="mail_tracking_pixel_view_form" model="ir.ui.view">
+        <field name="name">mail.tracking.pixel.form</field>
+        <field name="model">mail.tracking.pixel</field>
+        <field name="arch" type="xml">
+            <form string="Tracked Email">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="sent,delivered,opened"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Email Information">
+                            <field name="subject"/>
+                            <field name="sender"/>
+                            <field name="recipient"/>
+                            <field name="partner_id"/>
+                            <field name="author_id"/>
+                        </group>
+                        <group string="Tracking Information">
+                            <field name="token" groups="base.group_no_one"/>
+                            <field name="sent_datetime"/>
+                            <field name="open_datetime"/>
+                            <field name="last_open_datetime"/>
+                            <field name="open_count"/>
+                            <field name="ip_address"/>
+                            <field name="user_agent"/>
+                        </group>
+                    </group>
+                    <group string="Error Details" invisible="state not in ('error', 'rejected', 'bounced')">
+                        <field name="error_description" nolabel="1" colspan="2"/>
+                    </group>
+                    <notebook>
+                        <page string="Events" name="events">
+                            <field name="event_ids">
+                                <list string="Tracking Events" editable="bottom" create="false" edit="false">
+                                    <field name="event_type" widget="badge" decoration-danger="event_type in ('error', 'rejected', 'bounced')" decoration-success="event_type == 'opened'" decoration-info="event_type == 'delivered'"/>
+                                    <field name="timestamp"/>
+                                    <field name="ip_address"/>
+                                    <field name="user_agent"/>
+                                    <field name="metadata" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="mail_tracking_pixel_view_search" model="ir.ui.view">
+        <field name="name">mail.tracking.pixel.search</field>
+        <field name="model">mail.tracking.pixel</field>
+        <field name="arch" type="xml">
+            <search string="Search Tracked Emails">
+                <field name="subject"/>
+                <field name="sender"/>
+                <field name="recipient"/>
+                <field name="partner_id"/>
+                <separator/>
+                <filter string="Sent" name="filter_sent" domain="[('state', '=', 'sent')]"/>
+                <filter string="Delivered" name="filter_delivered" domain="[('state', '=', 'delivered')]"/>
+                <filter string="Opened" name="filter_opened" domain="[('state', '=', 'opened')]"/>
+                <filter string="Error" name="filter_error" domain="[('state', 'in', ('error', 'rejected'))]"/>
+                <filter string="Bounced" name="filter_bounced" domain="[('state', '=', 'bounced')]"/>
+                <separator/>
+                <filter string="Sent Today" name="filter_today" domain="[('sent_datetime', '&gt;=', (context_today()).strftime('%%Y-%%m-%%d'))]"/>
+                <filter string="Sent This Week" name="filter_this_week" domain="[('sent_datetime', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d'))]"/>
+                <filter string="Sent This Month" name="filter_this_month" domain="[('sent_datetime', '&gt;=', (context_today()).strftime('%%Y-%%m-01'))]"/>
+                <separator/>
+                <filter string="Opened Today" name="filter_opened_today" domain="[('open_datetime', '&gt;=', (context_today()).strftime('%%Y-%%m-%%d'))]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Sender" name="group_sender" context="{'group_by': 'sender'}"/>
+                    <filter string="Recipient" name="group_recipient" context="{'group_by': 'recipient'}"/>
+                    <filter string="Sent Date" name="group_sent_date" context="{'group_by': 'sent_datetime:day'}"/>
+                    <filter string="Sent Month" name="group_sent_month" context="{'group_by': 'sent_datetime:month'}"/>
+                    <filter string="Partner" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="mail_tracking_pixel_view_graph" model="ir.ui.view">
+        <field name="name">mail.tracking.pixel.graph</field>
+        <field name="model">mail.tracking.pixel</field>
+        <field name="arch" type="xml">
+            <graph string="Email Tracking Statistics" type="bar">
+                <field name="state" type="col"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="mail_tracking_pixel_view_pivot" model="ir.ui.view">
+        <field name="name">mail.tracking.pixel.pivot</field>
+        <field name="model">mail.tracking.pixel</field>
+        <field name="arch" type="xml">
+            <pivot string="Email Tracking Analysis">
+                <field name="sent_datetime" type="row" interval="month"/>
+                <field name="state" type="col"/>
+                <field name="open_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="mail_tracking_pixel_action" model="ir.actions.act_window">
+        <field name="name">Tracked Emails</field>
+        <field name="res_model">mail.tracking.pixel</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="search_view_id" ref="mail_tracking_pixel_view_search"/>
+        <field name="context">{'search_default_filter_this_month': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No tracked emails yet
+            </p>
+            <p>
+                Outgoing emails will be tracked automatically when mail tracking is enabled.
+                Go to Settings to configure tracking options.
+            </p>
+        </field>
+    </record>
+
+</odoo>
